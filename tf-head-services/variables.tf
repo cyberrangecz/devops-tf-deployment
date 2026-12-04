@@ -131,7 +131,13 @@ variable "certs_version" {
 variable "head_version" {
   type        = string
   description = "Version of head helm package"
-  default     = "5.0.0"
+  default     = "6.0.0"
+}
+
+variable "image_tags" {
+  type        = map(string)
+  description = "Image tag per head subchart, e.g. { training = \"v3.3.0\" }; subcharts left out keep the tag from the head chart"
+  default     = {}
 }
 
 variable "gen_users_version" {

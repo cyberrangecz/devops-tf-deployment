@@ -12,7 +12,7 @@ provider "helm" {
     cluster_ca_certificate = base64decode(data.terraform_remote_state.aws_base.outputs.eks_cluster_ca_certificate)
     insecure               = false
 
-    exec {
+    exec = {
       api_version = "client.authentication.k8s.io/v1beta1"
       command     = "aws"
       args        = ["eks", "get-token", "--cluster-name", "head"]

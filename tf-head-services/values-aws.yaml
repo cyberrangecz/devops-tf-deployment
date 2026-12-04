@@ -1,7 +1,3 @@
-crczp-elasticsearch:
-  pvc:
-    storageClassName: gp3
-
 crczp-guacamole:
   guacd:
     pvc:

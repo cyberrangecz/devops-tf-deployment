@@ -1,7 +1,3 @@
-crczp-elasticsearch:
-  pvc:
-    storageClassName: local-path
-
 crczp-guacamole:
   guacd:
     pvc:

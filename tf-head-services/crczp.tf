@@ -4,7 +4,7 @@ resource "random_password" "grafana_secret" {
 }
 
 module "helm" {
-  source                        = "git::https://github.com/cyberrangecz/tf-module-helm.git?ref=v3.0.0"
+  source                        = "git::https://github.com/cyberrangecz/tf-module-helm.git?ref=v3.1.0"
   acme_contact                  = var.acme_contact
   netbird_client_management_url = var.netbird_domain != "" ? "https://${var.netbird_domain}" : ""
   aws_config                    = local.aws_config
@@ -16,12 +16,14 @@ module "helm" {
   helm_repository               = var.helm_repository
   certs_version                 = var.certs_version
   head_version                  = var.head_version
+  image_tags                    = var.image_tags
   gen_users_version             = var.gen_users_version
   postgres_version              = var.postgres_version
   oidc_providers                = length(var.oidc_providers) > 0 ? var.oidc_providers : local.oidc_providers
   proxy_host                    = local.proxy_host
   proxy_key                     = local.proxy_key
   self_signed                   = var.self_signed
+  smtp_config                   = var.smtp_config
   tls_private_key               = var.tls_private_key
   tls_public_key                = var.tls_public_key
   users                         = var.users
@@ -36,7 +38,7 @@ module "helm" {
 
 module "monitoring" {
   count                         = var.enable_monitoring ? 1 : 0
-  source                        = "git::https://github.com/cyberrangecz/tf-module-monitoring.git?ref=v1.2.1"
+  source                        = "git::https://github.com/cyberrangecz/tf-module-monitoring.git?ref=v1.3.0"
   application_credential_id     = var.application_credential_id
   application_credential_secret = var.application_credential_secret
   grafana_oidc_provider         = local.grafana_oidc_provider
@@ -51,7 +53,7 @@ module "monitoring" {
 
 module "netbird" {
   count                        = var.netbird_domain != "" ? 1 : 0
-  source                       = "git::https://github.com/cyberrangecz/tf-module-netbird.git?ref=v2.0.0"
+  source                       = "git::https://github.com/cyberrangecz/tf-module-netbird.git?ref=v2.2.1"
   netbird_domain               = var.netbird_domain
   netbird_pat_secret_namespace = "crczp"
   self_signed                  = var.netbird_self_signed
