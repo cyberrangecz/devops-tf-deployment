@@ -93,6 +93,10 @@ source .env
 
 New OpenStack clusters get k3s `v1.37.4+k3s1`. Existing clusters keep their version: `k3s_version` only applies when a node is created. Upgrade them one minor version at a time (1.34, 1.35, 1.36, 1.37) on the latest patch of each, servers before agents, by running the install script with `INSTALL_K3S_VERSION` on each node or with the k3s system-upgrade-controller. The cluster module `v1.2.0` keeps the first server of an HA cluster when `k3s_version` changes; older module versions replace it.
 
+## Ubuntu 26.04
+
+The images module `v1.2.0` imports Ubuntu 26.04 (`ubuntu-resolute-x86_64`) and Debian 13 next to the existing images, and new Kubernetes nodes and proxy jumps use Ubuntu 26.04, as does a new AWS proxy jump (it was Ubuntu 22.04). Existing nodes and proxy jumps keep their image, as the cluster module `v1.2.0`, the proxy jump module `v1.2.0` and `tf-aws-base` ignore image changes; they move to 26.04 only when rebuilt.
+
 ## AWS Kubernetes base resources
 
 Set `kubernetes_version` in `tf-aws-base` to the cluster's current EKS version to stop it from drifting, then raise it one minor version at a time.

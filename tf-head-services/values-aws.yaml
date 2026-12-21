@@ -8,7 +8,7 @@ postgres:
     storageClassName: gp3
 
 sandbox:
-  manImage: ami-0de54c4b3a9f841da  # ubuntu-noble-24.04-amd64-server-20250225
+  manImage: ami-08c2276ddb0b858b2  # ubuntu-noble-24.04-amd64-server-20261218
   manFlavor: t3.large
   manUser: ubuntu
   stackNamePrefix: default

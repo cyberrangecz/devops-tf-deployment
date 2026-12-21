@@ -27,4 +27,9 @@ resource "aws_instance" "proxy" {
       }
     }
   }
+
+  lifecycle {
+    # A new AMI only applies to a new proxy jump.
+    ignore_changes = [ami]
+  }
 }

@@ -31,7 +31,7 @@ variable "private_subnet_cidr_b" {
 variable "proxy_ami" {
   type        = string
   description = "Proxy Jump AMI"
-  default     = "ami-066902f7df67250f8" #ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-20241120
+  default     = "ami-05ec25de053889c42" #ubuntu/images/hvm-ssd-gp3/ubuntu-resolute-26.04-amd64-server-20261218
 }
 
 variable "proxy_instance_type" {

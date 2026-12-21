@@ -16,10 +16,10 @@
 | Name | Source | Version |
 | ---- | ------ | ------- |
 | <a name="module_flavors"></a> [flavors](#module\_flavors) | git::https://github.com/cyberrangecz/tf-module-flavors.git | v1.0.0 |
-| <a name="module_images"></a> [images](#module\_images) | git::https://github.com/cyberrangecz/tf-module-images.git | v1.1.0 |
+| <a name="module_images"></a> [images](#module\_images) | git::https://github.com/cyberrangecz/tf-module-images.git | v1.2.0 |
 | <a name="module_kubernetes_cluster"></a> [kubernetes\_cluster](#module\_kubernetes\_cluster) | git::https://github.com/cyberrangecz/tf-module-kubernetes-cluster.git | v1.2.0 |
 | <a name="module_openstack_base"></a> [openstack\_base](#module\_openstack\_base) | git::https://github.com/cyberrangecz/tf-module-openstack-base.git | v1.3.0 |
-| <a name="module_proxy_jump"></a> [proxy\_jump](#module\_proxy\_jump) | git::https://github.com/cyberrangecz/tf-module-proxy-jump.git | v1.0.0 |
+| <a name="module_proxy_jump"></a> [proxy\_jump](#module\_proxy\_jump) | git::https://github.com/cyberrangecz/tf-module-proxy-jump.git | v1.2.0 |
 
 ## Resources
 

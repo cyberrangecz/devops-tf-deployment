@@ -84,7 +84,7 @@ No modules.
 | <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | EKS Kubernetes version, e.g. "1.35"; null keeps the current one (AWS's default for a new cluster). Raise it one minor version at a time | `string` | `null` | no |
 | <a name="input_private_subnet_cidr_a"></a> [private\_subnet\_cidr\_a](#input\_private\_subnet\_cidr\_a) | CIDR of private subnet A | `string` | `"192.168.2.0/24"` | no |
 | <a name="input_private_subnet_cidr_b"></a> [private\_subnet\_cidr\_b](#input\_private\_subnet\_cidr\_b) | CIDR of private subnet B | `string` | `"192.168.3.0/24"` | no |
-| <a name="input_proxy_ami"></a> [proxy\_ami](#input\_proxy\_ami) | Proxy Jump AMI | `string` | `"ami-066902f7df67250f8"` | no |
+| <a name="input_proxy_ami"></a> [proxy\_ami](#input\_proxy\_ami) | Proxy Jump AMI | `string` | `"ami-05ec25de053889c42"` | no |
 | <a name="input_proxy_instance_type"></a> [proxy\_instance\_type](#input\_proxy\_instance\_type) | Proxy Jump instance type | `string` | `"t3.micro"` | no |
 | <a name="input_public_subnet_cidr_a"></a> [public\_subnet\_cidr\_a](#input\_public\_subnet\_cidr\_a) | CIDR of public subnet A | `string` | `"192.168.0.0/24"` | no |
 | <a name="input_public_subnet_cidr_b"></a> [public\_subnet\_cidr\_b](#input\_public\_subnet\_cidr\_b) | CIDR of public subnet B | `string` | `"192.168.1.0/24"` | no |

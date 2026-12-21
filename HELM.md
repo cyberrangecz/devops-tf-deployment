@@ -121,3 +121,5 @@ done
 `openid_configuration_insecure` is gone: remove it from `deployment.tfvars`.
 
 The NetBird module moves to `v2.3.0` (NetBird 0.85.2, dashboard v2.103.1). Its database migrates on start, so back up the NetBird volume first.
+
+Sandbox man nodes stay on Ubuntu 24.04, as Ubuntu 26.04 no longer ships guacd, which the networking stage installs on them; on AWS the man AMI moves to a current Ubuntu 24.04 build.

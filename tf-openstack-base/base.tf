@@ -10,7 +10,7 @@ module "flavors" {
 }
 
 module "images" {
-  source    = "git::https://github.com/cyberrangecz/tf-module-images.git?ref=v1.1.0"
+  source    = "git::https://github.com/cyberrangecz/tf-module-images.git?ref=v1.2.0"
   kali      = var.import_kali
   noble_man = var.import_noble_man
 }
@@ -24,13 +24,13 @@ module "openstack_base" {
 }
 
 data "openstack_images_image_v2" "ubuntu" {
-  name        = module.images.noble_name
+  name        = module.images.resolute_name
   most_recent = true
   depends_on  = [module.images]
 }
 
 module "proxy_jump" {
-  source                = "git::https://github.com/cyberrangecz/tf-module-proxy-jump.git?ref=v1.0.0"
+  source                = "git::https://github.com/cyberrangecz/tf-module-proxy-jump.git?ref=v1.2.0"
   external_network_name = var.external_network_name
   flavor_name           = var.deploy_flavors ? module.flavors[0].standard_medium_name : var.proxy_flavor_name
   image_id              = data.openstack_images_image_v2.ubuntu.id
