@@ -15,6 +15,8 @@ module "helm" {
   head_host                     = var.head_host
   helm_repository               = var.helm_repository
   certs_version                 = var.certs_version
+  cert_manager_version          = var.cert_manager_version
+  cnpg_version                  = var.cnpg_version
   head_version                  = var.head_version
   image_tags                    = var.image_tags
   gen_users_version             = var.gen_users_version
@@ -39,12 +41,11 @@ module "helm" {
 
 module "monitoring" {
   count                         = var.enable_monitoring ? 1 : 0
-  source                        = "git::https://github.com/cyberrangecz/tf-module-monitoring.git?ref=v1.3.0"
+  source                        = "git::https://github.com/cyberrangecz/tf-module-monitoring.git?ref=v2.1.0"
   application_credential_id     = var.application_credential_id
   application_credential_secret = var.application_credential_secret
   grafana_oidc_provider         = local.grafana_oidc_provider
   head_host                     = var.head_host
-  openid_configuration_insecure = var.openid_configuration_insecure
   os_auth_url                   = var.os_auth_url
   os_region                     = var.os_region
   depends_on = [
@@ -54,7 +55,7 @@ module "monitoring" {
 
 module "netbird" {
   count                        = var.netbird_domain != "" ? 1 : 0
-  source                       = "git::https://github.com/cyberrangecz/tf-module-netbird.git?ref=v2.2.1"
+  source                       = "git::https://github.com/cyberrangecz/tf-module-netbird.git?ref=v2.3.0"
   netbird_domain               = var.netbird_domain
   netbird_pat_secret_namespace = "crczp"
   self_signed                  = var.netbird_self_signed

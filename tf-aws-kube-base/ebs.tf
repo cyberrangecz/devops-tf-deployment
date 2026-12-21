@@ -40,7 +40,7 @@ resource "helm_release" "aws_ebs_csi_driver" {
   namespace  = "kube-system"
   repository = "https://kubernetes-sigs.github.io/aws-ebs-csi-driver"
   chart      = "aws-ebs-csi-driver"
-  version    = "2.36.0"
+  version    = "2.70.0"
 
   set {
     name  = "controller.serviceAccount.create"
@@ -56,14 +56,6 @@ resource "helm_release" "aws_ebs_csi_driver" {
     name  = "controller.serviceAccount.annotations.eks\\.amazonaws\\.com/role-arn"
     value = aws_iam_role.ebs_csi_driver_role.arn
   }
-
-  values = [
-    yamlencode({
-      enableVolumeScheduling = true
-      enableVolumeResizing   = true
-      enableVolumeSnapshot   = true
-    })
-  ]
 }
 
 resource "kubernetes_storage_class" "ebs_sc" {

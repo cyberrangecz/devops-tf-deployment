@@ -15,8 +15,8 @@ No requirements.
 | Name | Source | Version |
 | ---- | ------ | ------- |
 | <a name="module_helm"></a> [helm](#module\_helm) | git::https://github.com/cyberrangecz/tf-module-helm.git | v4.0.0 |
-| <a name="module_monitoring"></a> [monitoring](#module\_monitoring) | git::https://github.com/cyberrangecz/tf-module-monitoring.git | v1.3.0 |
-| <a name="module_netbird"></a> [netbird](#module\_netbird) | git::https://github.com/cyberrangecz/tf-module-netbird.git | v2.2.1 |
+| <a name="module_monitoring"></a> [monitoring](#module\_monitoring) | git::https://github.com/cyberrangecz/tf-module-monitoring.git | v2.1.0 |
+| <a name="module_netbird"></a> [netbird](#module\_netbird) | git::https://github.com/cyberrangecz/tf-module-netbird.git | v2.3.0 |
 
 ## Resources
 
@@ -32,7 +32,9 @@ No requirements.
 | <a name="input_application_credential_id"></a> [application\_credential\_id](#input\_application\_credential\_id) | Application credentials ID for accessing OpenStack project (mutually exclusive with aws parameter) | `string` | `""` | no |
 | <a name="input_application_credential_secret"></a> [application\_credential\_secret](#input\_application\_credential\_secret) | Application credentials secret for accessing OpenStack project (mutually exclusive with aws parameter) | `string` | `""` | no |
 | <a name="input_aws_config"></a> [aws\_config](#input\_aws\_config) | AWS configuration (mutually exclusive with application\_credential\_id, application\_credential\_secret and os\_auth\_url parameters) | <pre>object({<br/>    accessKeyId      = string<br/>    secretAccessKey  = string<br/>    region           = string<br/>    availabilityZone = string<br/>    baseVpc          = string<br/>    baseSubnet       = string<br/>    }<br/>  )</pre> | <pre>{<br/>  "accessKeyId": "",<br/>  "availabilityZone": "eu-central-1a",<br/>  "baseSubnet": "BaseSubnetA",<br/>  "baseVpc": "BaseNet",<br/>  "region": "eu-central-1",<br/>  "secretAccessKey": ""<br/>}</pre> | no |
+| <a name="input_cert_manager_version"></a> [cert\_manager\_version](#input\_cert\_manager\_version) | Version of the cert-manager helm chart (v1.22 needs Kubernetes 1.34 or newer) | `string` | `"v1.22.0"` | no |
 | <a name="input_certs_version"></a> [certs\_version](#input\_certs\_version) | Version of certs helm package | `string` | `"1.0.1"` | no |
+| <a name="input_cnpg_version"></a> [cnpg\_version](#input\_cnpg\_version) | Version of the CloudNativePG operator helm chart (0.30.0 ships operator 1.31 for Kubernetes 1.35 to 1.37) | `string` | `"0.30.0"` | no |
 | <a name="input_deploy_head_timeout"></a> [deploy\_head\_timeout](#input\_deploy\_head\_timeout) | Timeout for deploying crczp-head helm package in seconds | `number` | `3600` | no |
 | <a name="input_enable_monitoring"></a> [enable\_monitoring](#input\_enable\_monitoring) | If Prometheus monitoring should be enabled | `bool` | `false` | no |
 | <a name="input_gen_user_count"></a> [gen\_user\_count](#input\_gen\_user\_count) | Number of local users to generate | `number` | n/a | yes |
@@ -49,7 +51,6 @@ No requirements.
 | <a name="input_netbird_tls_private_key"></a> [netbird\_tls\_private\_key](#input\_netbird\_tls\_private\_key) | Base64 encoded custom TLS private key for the NetBird host. If not specified together with netbird\_tls\_public\_key, a certificate is generated. | `string` | `""` | no |
 | <a name="input_netbird_tls_public_key"></a> [netbird\_tls\_public\_key](#input\_netbird\_tls\_public\_key) | Base64 encoded custom TLS public key (certificate) for the NetBird host. If not specified together with netbird\_tls\_private\_key, a certificate is generated. | `string` | `""` | no |
 | <a name="input_oidc_providers"></a> [oidc\_providers](#input\_oidc\_providers) | List of OIDC providers. Set issuerIdentifier and userInfoUrl to empty string if not used. | <pre>list(object({<br/>    url              = string<br/>    logoutUrl        = string<br/>    clientId         = string<br/>    label            = string<br/>    issuerIdentifier = string<br/>    userInfoUrl      = string<br/>    responseType     = string<br/>    refreshToken     = optional(bool)<br/>    }<br/>  ))</pre> | `[]` | no |
-| <a name="input_openid_configuration_insecure"></a> [openid\_configuration\_insecure](#input\_openid\_configuration\_insecure) | Ignore invalid tls certificate of local Keycloak | `bool` | `false` | no |
 | <a name="input_os_auth_url"></a> [os\_auth\_url](#input\_os\_auth\_url) | OpenStack authentication URL (mutually exclusive with aws parameter) | `string` | `""` | no |
 | <a name="input_os_console_type"></a> [os\_console\_type](#input\_os\_console\_type) | OpenStack console type (novnc, xvpvnc, spice-html5, rdp-html5, serial, webmks); null keeps the sandbox service default (OpenStack only) | `string` | `null` | no |
 | <a name="input_os_region"></a> [os\_region](#input\_os\_region) | OpenStack region | `string` | `""` | no |

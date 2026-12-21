@@ -86,3 +86,20 @@ source .env
 
 4. Deploy AWS Kubernetes base resources:\
 `tofu apply -var-file tfvars/deployment.tfvars`
+
+# Upgrade
+
+## k3s 1.37
+
+New OpenStack clusters get k3s `v1.37.4+k3s1`. Existing clusters keep their version: `k3s_version` only applies when a node is created. Upgrade them one minor version at a time (1.34, 1.35, 1.36, 1.37) on the latest patch of each, servers before agents, by running the install script with `INSTALL_K3S_VERSION` on each node or with the k3s system-upgrade-controller. The cluster module `v1.2.0` keeps the first server of an HA cluster when `k3s_version` changes; older module versions replace it.
+
+## AWS Kubernetes base resources
+
+Set `kubernetes_version` in `tf-aws-base` to the cluster's current EKS version to stop it from drifting, then raise it one minor version at a time.
+
+Traefik moves from chart 10.3.0 (Traefik 2.5) to 43.3.1 (Traefik 3.8). Apply the new CRDs before `tofu apply`, and remove the old `traefik.containo.us` ones once it succeeds:
+```
+helm repo add traefik https://traefik.github.io/charts
+helm show crds traefik/traefik --version 43.3.1 | kubectl apply --server-side --force-conflicts -f -
+kubectl get crd -o name | grep traefik.containo.us | xargs kubectl delete
+```

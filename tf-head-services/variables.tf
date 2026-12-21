@@ -128,6 +128,18 @@ variable "certs_version" {
   default     = "1.0.1"
 }
 
+variable "cert_manager_version" {
+  type        = string
+  description = "Version of the cert-manager helm chart (v1.22 needs Kubernetes 1.34 or newer)"
+  default     = "v1.22.0"
+}
+
+variable "cnpg_version" {
+  type        = string
+  description = "Version of the CloudNativePG operator helm chart (0.30.0 ships operator 1.31 for Kubernetes 1.35 to 1.37)"
+  default     = "0.30.0"
+}
+
 variable "head_version" {
   type        = string
   description = "Version of head helm package"
@@ -191,11 +203,6 @@ variable "oidc_providers" {
   default     = []
 }
 
-variable "openid_configuration_insecure" {
-  type        = bool
-  description = "Ignore invalid tls certificate of local Keycloak"
-  default     = false
-}
 
 variable "region" {
   type        = string

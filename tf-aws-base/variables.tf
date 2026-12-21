@@ -10,6 +10,12 @@ variable "availability_zone_b" {
   default     = "eu-central-1b"
 }
 
+variable "kubernetes_version" {
+  type        = string
+  description = "EKS Kubernetes version, e.g. \"1.35\"; null keeps the current one (AWS's default for a new cluster). Raise it one minor version at a time"
+  default     = null
+}
+
 variable "private_subnet_cidr_a" {
   type        = string
   description = "CIDR of private subnet A"

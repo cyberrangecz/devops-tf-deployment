@@ -4,9 +4,9 @@ data "aws_security_group" "eks_ingress" {
 
 resource "helm_release" "traefik" {
   name             = "traefik"
-  repository       = "https://helm.traefik.io/traefik"
+  repository       = "https://traefik.github.io/charts"
   chart            = "traefik"
-  version          = "10.3.0"
+  version          = "43.3.1"
   namespace        = "kube-system"
   create_namespace = true
 
@@ -16,14 +16,8 @@ service:
   annotations:
     service.beta.kubernetes.io/aws-load-balancer-security-groups: "${data.aws_security_group.eks_ingress.id}"
     service.beta.kubernetes.io/aws-load-balancer-scheme: "internet-facing"
-  type: LoadBalancer
-  ports:
-    web:
-      port: 80
-      expose: true
-    websecure:
-      port: 443
-      expose: true
+  spec:
+    type: LoadBalancer
 
 ingressRoute:
   dashboard:
