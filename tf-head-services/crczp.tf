@@ -4,7 +4,7 @@ resource "random_password" "grafana_secret" {
 }
 
 module "helm" {
-  source                        = "git::https://github.com/cyberrangecz/tf-module-helm.git?ref=v3.1.0"
+  source                        = "git::https://github.com/cyberrangecz/tf-module-helm.git?ref=v4.0.0"
   acme_contact                  = var.acme_contact
   netbird_client_management_url = var.netbird_domain != "" ? "https://${var.netbird_domain}" : ""
   aws_config                    = local.aws_config
@@ -28,6 +28,7 @@ module "helm" {
   tls_public_key                = var.tls_public_key
   users                         = var.users
   value_files                   = [var.kubernetes_api_url != "" ? "values.yaml" : "values-aws.yaml"]
+  valkey_storage_class          = var.kubernetes_api_url != "" ? "local-path" : "gp3"
   openstack_config = {
     authUrl                     = var.os_auth_url
     applicationCredentialId     = var.application_credential_id

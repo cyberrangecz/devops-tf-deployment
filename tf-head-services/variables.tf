@@ -131,7 +131,7 @@ variable "certs_version" {
 variable "head_version" {
   type        = string
   description = "Version of head helm package"
-  default     = "6.0.0"
+  default     = "7.0.0"
 }
 
 variable "image_tags" {

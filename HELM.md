@@ -98,3 +98,10 @@ Raise `head_version` to `6.0.0` in `deployment.tfvars`. Head chart 6.0.0 brings 
 * `smtp_config` is now passed to the Helm module; before, it had no effect.
 
 The NetBird module moves from `v2.0.0` to `v2.2.1`. It pins the NetBird network range to `100.64.0.0/16`, which re-addresses every peer once, and removes NetBird's Default All-to-All policy, which let peers of different sandboxes reach each other.
+
+## Helm module v4.0.0 (head chart 7.0.0)
+
+Raise `head_version` to `7.0.0` in `deployment.tfvars`. The head chart no longer ships Redis: the module installs Valkey 9.2.2 from the official chart into the `valkey` namespace, with an append-only file on a 2Gi volume (local-path, gp3 on AWS) that Helm keeps on uninstall, and a 256 MB memory cap.
+
+* Jobs still queued in the old Redis are lost when the head release upgrades, so upgrade while no sandbox is being allocated or deleted.
+* The module refuses head charts older than 7.0.0, which still run their own Redis.
